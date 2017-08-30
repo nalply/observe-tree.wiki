@@ -54,6 +54,7 @@ const observable = observeTree({ a: 'alpha' }, change => console.log(change))
 observable.b = 'beta'        // { path: [ 'b' ], newValue: 'beta' }
 observable.a = [ 'alpha' ]   // { path: [ 'a' ], oldValue: 'alpha', newValue: [ 'alpha' ] }
 observable.a[1] = 'one'      // { path: [ 'a', 1 ], newValue: 'one' }
+delete observable.b          // { path: [ 'b' ], oldValue: 'beta' }
 observable.a.splice(1, 1, 'x', 'y')
 // { path: [ 'a', 1 ], oldValue: 'one', newValue: 'x' }
 // { path: [ 'a', 2 ], newValue: 'y' }
